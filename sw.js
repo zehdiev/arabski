@@ -1,5 +1,5 @@
-/* Service worker на „Алиф“: пази приложението в кеша, за да работи без интернет. Версия: c13ca98451 */
-const CACHE='alif-c13ca98451';
+/* Service worker на „Алиф“: пази приложението в кеша, за да работи без интернет. Версия: 0830576c4e */
+const CACHE='alif-0830576c4e';
 const FILES=['./','./index.html','./account.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./apple-touch-icon.png','./favicon-32.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('alif-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
